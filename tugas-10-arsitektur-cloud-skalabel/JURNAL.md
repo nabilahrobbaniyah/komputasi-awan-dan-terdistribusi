@@ -6,23 +6,24 @@
   
 
 ## Hasil Load Test Horizontal (3 instance)
-- Distribusi request per instance: ...
-
+- Distribusi request per instance: 100
+* app1: 100 request
+* app2: 100 request
+* app3: 100 request
+* total request: 300
+* concurenncy: 30
+* waktu pengujian: 1.09 detik
+  
+## Hasil Setelah Scale-up (4 instance)
+- Distribusi request per instance: 75
+* Distribusi request per instance: app1, app2, app3, dan app4 berhasil menerima request.
 * app1: 75 request
 * app2: 75 request
 * app3: 75 request
 * app4: 75 request
-* total request: 300
-* concurenncy: 30
-* waktu pengujian: 1.65 detik
-## Hasil Setelah Scale-up (4 instance)
-- Distribusi request per instance: ...
-
-* Distribusi request per instance: app1, app2, app3, dan app4 berhasil menerima request.
-
 * Total request: 300
-
 * Concurrency: 30
+* waktu pengujian: 1.65 detik
 
 * Analisis: Setelah menambahkan app4 pada konfigurasi Docker Compose dan Nginx, instance baru berhasil dijalankan dan ikut menerima request. Hal ini menunjukkan bahwa kapasitas aplikasi dapat ditingkatkan dengan menambahkan instance baru melalui Horizontal Scaling.
 
