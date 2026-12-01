@@ -1,0 +1,6 @@
+[33m12aecd9[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m HEAD@{0}: rebase (finish): returning to refs/heads/main
+[33m12aecd9[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m HEAD@{1}: rebase (pick): Update konfigurasi dan hasil load testing
+[33m789f7d7[m HEAD@{2}: commit: Update konfigurasi dan hasil load testing
+[33m5408f2b[m HEAD@{3}: pull --rebase origin main (start): checkout 5408f2b218ff4fa66f65d1b524aef69150e06079
+[33m8664d07[m HEAD@{4}: commit: Update konfigurasi dan hasil load testing
+[33m7c3440d[m HEAD@{5}: commit (initial): Menambahkan konfigurasi Docker dan memperbarui load testing
