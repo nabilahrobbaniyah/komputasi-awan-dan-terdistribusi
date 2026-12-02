@@ -22,7 +22,7 @@ services:
     app4:
      build: ./app
     environment:
-      - INSTANCE_ID=app3
+      - INSTANCE_ID=app4
       - PORT=8000
 
 
