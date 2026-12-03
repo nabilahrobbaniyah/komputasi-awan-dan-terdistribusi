@@ -38,6 +38,18 @@ docker run --rm -it foodgo-custom-vm
 2. Jelaskan **perbedaan Docker container vs VM sungguhan** (isolasi kernel, overhead, use case mana yang lebih cocok untuk container vs VM) — dan kapan simulasi Docker ini **tidak cukup** merepresentasikan IaaS asli (mis. jika perusahaan butuh kernel Linux custom atau OS berbeda dari host).
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
 
+## Jawab:
+1. IaaS (Infrastructure as a Service) merupakan layanan cloud yang menyediakan infrastruktur seperti server, penyimpanan, dan jaringan. Pada tugas ini, IaaS disimulasikan menggunakan Docker dengan Ubuntu 22.04. Pengguna bertanggung jawab mengatur sistem operasi, menginstal Cron dan Rsync, serta menjalankan script backup. Sementara itu, penyedia cloud bertanggung jawab menyediakan infrastruktur fisik dan virtualisasi.
+   
+2. Docker Container lebih ringan karena berbagi kernel dengan sistem operasi host. Sementara itu, VM memiliki sistem operasi dan kernel sendiri sehingga membutuhkan sumber daya lebih besar.
+
+Docker cocok untuk menjalankan aplikasi dan pengujian karena lebih cepat serta efisien. Namun, isolasinya tidak sepenuhnya sama dengan VM dan bergantung pada kernel host. VM lebih cocok untuk kebutuhan yang memerlukan sistem operasi berbeda dan isolasi lebih kuat.
+
+3. AWS EC2 t2.micro memiliki spesifikasi 1 vCPU dan RAM 1 GiB. Dengan estimasi harga $0,0116 per jam, biaya penggunaan selama 730 jam adalah:
+
+$0,0116 × 730 = $8,47 per bulan.
+
+Biaya tersebut belum termasuk penyimpanan, transfer data, dan biaya tambahan lainnya. Dalam tugas ini, AWS EC2 hanya digunakan sebagai perbandingan karena implementasi server dilakukan secara lokal menggunakan Docker.
 ## Struktur Submission
 
 ```
