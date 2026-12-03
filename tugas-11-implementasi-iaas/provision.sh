@@ -1,78 +1,115 @@
 
 #!/bin/bash
-# Tugas 11 - Implementasi IaaS
-# Skenario: Backup Otomatis Terjadwal
-# Menggunakan Cron dan Rsync
+
+# ==========================================
+# TUGAS 11 - IMPLEMENTASI IAAS
+# SKENARIO 1: BACKUP OTOMATIS TERJADWAL
+# ==========================================
+#
+# Tujuan:
+# Melakukan pencadangan data perusahaan secara otomatis.
+#
+# Tools:
+# - Cron  : Menjadwalkan proses backup.
+# - Rsync : Menyalin data ke folder backup.
+#
+# Alur:
+# /data/source -> Rsync -> /data/backups
+#
+# Backup pertama dilakukan ketika container menyala.
+# Backup berikutnya dijalankan otomatis oleh Cron.
+# ==========================================
 
 set -euo pipefail
 
 # Konfigurasi direktori
+SOURCE_DIR="/data/source"
+BACKUP_DIR="/data/backups"
 LOG_FILE="/opt/provision/provision.log"
-SOURCE_DIR="/data/penting"
-BACKUP_DIR="/data/backup"
+CRON_LOG="/var/log/backup-cron.log"
 
 # Fungsi untuk mencatat aktivitas
 log() {
     echo "$(date '+%Y-%m-%d %H:%M:%S') - $1" | tee -a "$LOG_FILE"
 }
 
-log "Provisioning dimulai - simulasi VM baru menyala"
+# ==========================================
+# FUNGSI BACKUP
+# ==========================================
 
-# Membuat folder sumber data dan folder backup
-mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
+perform_backup() {
 
-# Membuat data contoh jika folder sumber masih kosong
-if [ -z "$(ls -A "$SOURCE_DIR")" ]; then
-    echo "Data penting perusahaan untuk simulasi backup" > "$SOURCE_DIR/data-perusahaan.txt"
-    log "File contoh perusahaan berhasil dibuat"
-fi
+    # Membuat nama folder berdasarkan waktu
+    BACKUP_NAME="backup-$(date '+%Y%m%d-%H%M%S')"
+    DEST_DIR="$BACKUP_DIR/$BACKUP_NAME"
 
-# Fungsi untuk menjalankan proses backup
-backup_data() {
-    TIMESTAMP=$(date '+%Y%m%d-%H%M%S')
-    DESTINATION="$BACKUP_DIR/backup-$TIMESTAMP"
+    # Membuat direktori jika belum tersedia
+    mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
 
-    mkdir -p "$DESTINATION"
+    # Memeriksa apakah folder sumber kosong
+    if [ -z "$(ls -A "$SOURCE_DIR")" ]; then
+        log "PERINGATAN: Folder sumber kosong. Backup dilewati."
+        return 0
+    fi
 
-    rsync -av "$SOURCE_DIR/" "$DESTINATION/" >> "$LOG_FILE" 2>&1
+    # Membuat folder tujuan backup
+    mkdir -p "$DEST_DIR"
 
-    log "Backup berhasil disimpan di $DESTINATION"
+    # Menyalin data menggunakan Rsync
+    rsync -a "$SOURCE_DIR/" "$DEST_DIR/"
+
+    log "Backup berhasil disimpan di $DEST_DIR"
 }
 
-# Menjalankan backup pertama saat container dinyalakan
-backup_data
+# ==========================================
+# EKSEKUSI BACKUP OLEH CRON
+# ==========================================
 
-# Membuat script backup otomatis untuk Cron
-cat > /usr/local/bin/backup-otomatis.sh <<'EOF'
-#!/bin/bash
+# Jika script dipanggil dengan parameter --backup,
+# jalankan backup saja tanpa mengaktifkan Cron kembali.
+if [[ "${1:-}" == "--backup" ]]; then
+    perform_backup
+    exit 0
+fi
 
-SOURCE_DIR="/data/penting"
-BACKUP_DIR="/data/backup"
-LOG_FILE="/opt/provision/provision.log"
+# ==========================================
+# PROSES PROVISIONING SAAT STARTUP
+# ==========================================
 
-TIMESTAMP=$(date '+%Y%m%d-%H%M%S')
-DESTINATION="$BACKUP_DIR/backup-$TIMESTAMP"
+log "Provisioning dimulai - simulasi VM Linux menyala"
 
-mkdir -p "$DESTINATION"
+# Membuat direktori sumber dan backup
+mkdir -p "$SOURCE_DIR" "$BACKUP_DIR"
 
-rsync -av "$SOURCE_DIR/" "$DESTINATION/" >> "$LOG_FILE" 2>&1
+# Membuat file log Cron
+touch "$CRON_LOG"
 
-echo "$(date '+%Y-%m-%d %H:%M:%S') - Backup otomatis berhasil disimpan di $DESTINATION" >> "$LOG_FILE"
+log "Direktori sumber dan backup berhasil disiapkan"
+
+# Melakukan backup pertama saat container menyala
+log "Menjalankan backup pertama..."
+perform_backup
+
+# ==========================================
+# KONFIGURASI JADWAL CRON
+# ==========================================
+
+cat > /etc/cron.d/auto-backup <<EOF
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+* * * * * root /bin/bash /opt/provision/provision.sh --backup >> /var/log/backup-cron.log 2>&1
 EOF
 
-# Memberikan izin eksekusi pada script backup
-chmod +x /usr/local/bin/backup-otomatis.sh
+# Mengatur permission file Cron
+chmod 0644 /etc/cron.d/auto-backup
 
-# Menjadwalkan backup otomatis setiap satu menit
-echo "* * * * * root /usr/local/bin/backup-otomatis.sh" > /etc/cron.d/backup-otomatis
-chmod 0644 /etc/cron.d/backup-otomatis
+# Mengaktifkan service Cron
+cron
 
-# Menjalankan layanan Cron
-service cron start
-
-log "Cron berhasil dijalankan"
-log "Backup otomatis dijadwalkan setiap satu menit"
+log "Cron berhasil diaktifkan"
+log "Backup otomatis dijadwalkan setiap 1 menit"
 log "Provisioning selesai"
 
-# Menjaga container tetap berjalan dan menampilkan log
-exec tail -F "$LOG_FILE"
+# Menjaga container tetap berjalan
+tail -F "$LOG_FILE" "$CRON_LOG"
