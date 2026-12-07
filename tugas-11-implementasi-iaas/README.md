@@ -39,7 +39,7 @@ docker run --rm -it foodgo-custom-vm
 3. Estimasi kasar: jika ini benar-benar di-deploy ke VM cloud (mis. AWS EC2 t2.micro Free Tier), instance seperti apa yang dibutuhkan dan berapa biayanya jika keluar dari batas free tier?
 
 ## Jawab:
-1. IaaS (Infrastructure as a Service) merupakan layanan cloud yang menyediakan infrastruktur seperti server, penyimpanan, dan jaringan. Pada tugas ini, IaaS disimulasikan menggunakan Docker dengan Ubuntu 22.04. Pengguna bertanggung jawab mengatur sistem operasi, menginstal Cron dan Rsync, serta menjalankan script backup. Sementara itu, penyedia cloud bertanggung jawab menyediakan infrastruktur fisik dan virtualisasi.
+1. IaaS merupakan layanan yang menyedikan infrastruktur komputasi, sedangkan pengguna bertanggung jawab mengelola sistem operasi, menginstal perangkat lunak seperti Cron dan Rsync, serta menjalankan aplikasi atau script otomasi. Dalam tugas ini, Docker dignakan untuk menyimulasikan proses provisioning server Linux pada IaaS, meskipun infrastrukturnya masih berjalan secara lokal. Berbeda dengan IaaS sesungguhnya, pada simulasi ini pengelolaan infrastruktur fisik, OS host, dan Docker Engine tetap menjadi tanggung jawab pengguna
    
 2. Docker Container lebih ringan karena berbagi kernel dengan sistem operasi host. Sementara itu, VM memiliki sistem operasi dan kernel sendiri sehingga membutuhkan sumber daya lebih besar.
 
