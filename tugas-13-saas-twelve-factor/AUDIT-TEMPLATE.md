@@ -10,9 +10,10 @@
 
 ## Factor II — Dependencies
 
-**Temuan:** [dependency apa yang dipakai tapi tidak dideklarasikan/dikunci versinya?]
+**Temuan:** Pada bad_app.py terdapat library requests yang diimpor, tetapi belum dicantumkan dalam file dependency dan belum ditentukan versinya. Hal ini dapat menyebabkan aplikasi mengalami error jika library belum terpasang.
 
-**Perbaikan:** [tunjukkan isi `requirements.txt` yang kalian buat, dengan versi terkunci]
+**Perbaikan:** Membuat file requirements.txt untuk mencatat dependency beserta versi yang digunakan.
+``requests==2.32.3``
 
 ## Factor III — Config
 
