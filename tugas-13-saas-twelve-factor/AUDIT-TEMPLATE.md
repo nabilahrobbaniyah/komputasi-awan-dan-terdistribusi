@@ -5,7 +5,8 @@
 ## Factor I — Codebase
 
 **Temuan:** Pengelolaan kode aplikasi perlu menggunakan satu repository version control agar kode yang sama dapat digunakan untuk berbagai lingkungan deployment, seperti development dan production.
-**Perbaikan:** 
+
+**Perbaikan:** Menggunakan Git dan GitHub untuk menyimpan serta mengelola satu codebase. Setiap perubahan kode dicatat melalui version control sehingga kode dapat digunakan kembali pada berbagai lingkungan deployment.
 
 ## Factor II — Dependencies
 
