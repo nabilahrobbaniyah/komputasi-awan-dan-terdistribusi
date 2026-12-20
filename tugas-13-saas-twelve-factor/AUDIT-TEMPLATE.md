@@ -4,9 +4,8 @@
 
 ## Factor I — Codebase
 
-**Temuan:** [apakah ada masalah terkait satu codebase/version control di sini atau di alur kerja kelompok kalian sendiri?]
-
-**Perbaikan:** [...]
+**Temuan:** Pengelolaan kode aplikasi perlu menggunakan satu repository version control agar kode yang sama dapat digunakan untuk berbagai lingkungan deployment, seperti development dan production.
+**Perbaikan:** 
 
 ## Factor II — Dependencies
 
