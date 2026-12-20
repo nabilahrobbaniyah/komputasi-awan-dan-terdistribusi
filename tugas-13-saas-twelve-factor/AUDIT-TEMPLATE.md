@@ -1,6 +1,6 @@
 # Laporan Audit Twelve-Factor App — `bad_app.py`
 
-**Kelompok:** [nama kelompok]
+**Kelompok:** [Kelompok 4]
 
 ## Factor I — Codebase
 
