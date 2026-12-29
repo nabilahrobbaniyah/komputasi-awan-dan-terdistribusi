@@ -1,13 +1,22 @@
 # Jurnal Proses — Tugas 12
 
 ## Platform PaaS dipilih
-- Nama platform & alasan: ...
+- Nama platform & alasan: Render, dipilih karena menyediakan layanan Web Service gratis dan dapat dihubungkan dengan repository GitHub untuk melakukan deployment aplikasi Flask.
 
 ## Kendala saat deploy
-- Error build/start yang ditemui dan cara mengatasinya: ...
+- Error build/start yang ditemui dan cara mengatasinya:
+  Mengalami error ModuleNotFoundError: No module named 'flask' saat menjalankan aplikasi secara lokal.
+
+Cara mengatasi: Menginstal dependency Flask melalui file requirements.txt menggunakan perintah pip install -r requirements.txt.
+
+Setelah dependency terpasang, aplikasi berhasil dijalankan secara lokal dan halaman utama dapat ditampilkan melalui browser.
 
 ## Link aplikasi aktif
-- ...
+- URL pengujian lokal halaman utama: http://localhost:5000/
+- URL pengujian lokal health check: http://localhost:5000/health
+- Status: Aplikasi berhasil dijalankan dan diuji secara lokal.
+
+
 
 ## Log Penggunaan AI (Level 2)
 
