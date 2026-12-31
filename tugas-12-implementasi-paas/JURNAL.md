@@ -13,8 +13,10 @@ Setelah dependency terpasang, aplikasi berhasil dijalankan secara lokal dan hala
 
 ## Link aplikasi aktif
 - URL pengujian lokal halaman utama: http://localhost:5000/
+  alternatif: https://nabilah.pythonanywhere.com/
 - URL pengujian lokal health check: http://localhost:5000/health
-- Status: Aplikasi berhasil dijalankan dan diuji secara lokal.
+  alternatif: https://nabilah.pythonanywhere.com/health
+- Status: Aplikasi berhasil dijalankan dan diuji secara lokal. Berhasil di-deploy ke PythonAnywhere dan dapat diakses secara publik
 
 
 
