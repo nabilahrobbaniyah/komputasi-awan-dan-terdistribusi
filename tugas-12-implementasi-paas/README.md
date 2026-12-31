@@ -36,6 +36,20 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 2. Tabel perbandingan **tanggung jawab kalian vs tanggung jawab platform** (kaitkan ke *Shared Responsibility* yang akan dibahas lebih dalam di Tugas 14).
 3. Apa yang terjadi jika aplikasi kalian butuh **library sistem operasi khusus** yang tidak didukung platform PaaS (mis. driver khusus) — jelaskan kapan justru IaaS/kontainer custom (Tugas 11) lebih tepat dibanding PaaS.
 
+jawaban analisis
+- tabel perbandingan tnaggung jawab
+| Komponen | IaaS | PaaS |
+|---|---|---|
+| Kode aplikasi | Mahasiswa | Mahasiswa |
+| Library Python | Mahasiswa | Mahasiswa |
+| Sistem operasi | Mahasiswa mengelola | Platform |
+| OS security patching | Mahasiswa | Platform |
+| Web server produksi | Mahasiswa menginstal dan mengelola | Platform menyediakan lingkungan untuk menjalankan aplikasi |
+| Konfigurasi infrastruktur | Mahasiswa | Sebagian besar platform |
+| HTTPS/TLS | Perlu dikonfigurasi | Disediakan platform |
+| Deployment | Lebih banyak konfigurasi manual | Terintegrasi dengan platform |
+
+
 ## Struktur Submission
 
 ```
