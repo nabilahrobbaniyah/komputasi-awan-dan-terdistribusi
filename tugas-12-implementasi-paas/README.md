@@ -49,7 +49,9 @@ jawaban analisis
 | Konfigurasi infrastruktur | Mahasiswa mengelola sebagian besar konfigurasi | Sebagian besar dikelola platform |
 | HTTPS/TLS | Perlu dikonfigurasi mahasiswa | Umumnya disediakan dan dikelola platform |
 | Deployment | Lebih banyak konfigurasi manual | Terintegrasi dengan platform |
-
+- Jika aplikasi membutuhkan library atau driver sistem operasi khusus yang tidak didukung PaaS, aplikasi bisa gagal diinstal atau dijalankan karena pengguna tidak memiliki akses penuh untuk mengatur sistem operasi server.
+Dalam kondisi tersebut, IaaS atau kontainer custom lebih tepat karena pengembang memiliki kebebasan untuk memilih sistem operasi, menginstal library dan driver khusus, serta mengatur konfigurasi lingkungan sesuai kebutuhan aplikasi.
+Sebaliknya, PaaS lebih tepat jika aplikasi menggunakan teknologi dan dependency yang sudah didukung platform.
 
 ## Struktur Submission
 
