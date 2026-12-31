@@ -38,15 +38,16 @@ Jika kelompok kalian ingin coba platform lain (Railway, Fly.io, dll.) yang mungk
 
 jawaban analisis
 - tabel perbandingan tnaggung jawab
+
 | Komponen | IaaS | PaaS |
-|---|---|---|
+|:---|:---|:---|
 | Kode aplikasi | Mahasiswa | Mahasiswa |
 | Library Python | Mahasiswa | Mahasiswa |
-| Sistem operasi | Mahasiswa mengelola | Platform |
-| OS security patching | Mahasiswa | Platform |
+| Sistem operasi | Mahasiswa mengelola | Dikelola platform |
+| OS security patching | Mahasiswa bertanggung jawab | Dikelola platform |
 | Web server produksi | Mahasiswa menginstal dan mengelola | Platform menyediakan lingkungan untuk menjalankan aplikasi |
-| Konfigurasi infrastruktur | Mahasiswa | Sebagian besar platform |
-| HTTPS/TLS | Perlu dikonfigurasi | Disediakan platform |
+| Konfigurasi infrastruktur | Mahasiswa mengelola sebagian besar konfigurasi | Sebagian besar dikelola platform |
+| HTTPS/TLS | Perlu dikonfigurasi mahasiswa | Umumnya disediakan dan dikelola platform |
 | Deployment | Lebih banyak konfigurasi manual | Terintegrasi dengan platform |
 
 
